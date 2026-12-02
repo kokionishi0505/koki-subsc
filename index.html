@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="メールに届いた通知から定期支払い・サブスクを全部洗い出して、使ってる／使ってない／解約候補に仕分ける。コピペで使える頼み方2つをまとめた特典ページです。" />
+<link rel="icon" href="data:," />
+<title>サブスク棚卸しの頼み方セット</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+color-scheme: light dark;
+--bg: #fff6f8;
+--bg-soft: #ffeef3;
+--card: #ffffff;
+--ink: #43222f;
+--ink-soft: #7a5563;
+--line: #f6cfda;
+--pink: #e7548a;
+--pink-deep: #c93a72;
+--pink-soft: #ffe3ec;
+--pink-pale: #fff0f4;
+--gold: #d99a3d;
+--prompt-bg: #3d2233;
+--prompt-ink: #fdf3f6;
+--memo-bg: #eef4fb;
+--memo-ink: #33506e;
+--warn-bg: #fff6e3;
+--shadow: 0 10px 28px rgba(201, 58, 114, 0.10);
+--radius: 20px;
+}
+@media (prefers-color-scheme: dark) {
+:root {
+--bg: #221219;
+--bg-soft: #2b1620;
+--card: #2e1a24;
+--ink: #ffeef4;
+--ink-soft: #d9aebe;
+--line: #4c2a3a;
+--pink: #ff8fb5;
+--pink-deep: #ffb1c9;
+--pink-soft: #452233;
+--pink-pale: #38202c;
+--gold: #eebd76;
+--prompt-bg: #170b12;
+--prompt-ink: #fbe9ef;
+--memo-bg: #1d2735;
+--memo-ink: #b9d2ea;
+--warn-bg: #332a17;
+--shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+}
+* { box-sizing: border-box;}
+html { scroll-behavior: smooth;}
+body {
+margin: 0;
+background:
+radial-gradient(560px 300px at 12% -60px, var(--bg-soft), transparent 70%),
+radial-gradient(520px 280px at 95% 120px, var(--bg-soft), transparent 70%),
+var(--bg);
+color: var(--ink);
+font-family: "Noto Sans JP", system-ui, sans-serif;
+font-size: 16px;
+line-height: 1.85;
+-webkit-text-size-adjust: 100%;
+line-break: strict;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 56px;}
+.nb { white-space: nowrap;}
+
+/* ---------- hero ---------- */
+.hero {
+background: var(--card);
+border: 2px solid var(--line);
+border-radius: 28px;
+box-shadow: var(--shadow);
+padding: 26px 22px 24px;
+text-align: center;
+overflow: hidden;
+}
+.hero-badge {
+display: inline-flex; align-items: center; gap: 6px;
+background: var(--pink-soft); color: var(--pink-deep);
+font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 700; font-size: 13px;
+padding: 5px 14px; border-radius: 999px; letter-spacing:.04em; white-space: nowrap;
+}
+.hero-badge svg { width: 14px; height: 14px;}
+.hero h1 {
+font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800;
+font-size: clamp(26px, 6.4vw, 36px); line-height: 1.4; margin: 14px 0 4px;
+}
+.hero h1 .accent { color: var(--pink-deep); }
+.hero .sub {
+font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 700;
+font-size: clamp(17px, 4.4vw, 21px); margin: 0 0 12px; color: var(--ink);
+}
+.hero p.lead { margin: 0 auto; max-width: 34em; color: var(--ink-soft); font-size: 15px; text-align: left;}
+.hero p.note { margin: 12px auto 0; max-width: 34em; color: var(--ink-soft); font-size: 13px; text-align: left;}
+.hero-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px;}
+.chip {
+display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+border: 1.5px solid var(--line); background: var(--pink-pale);
+border-radius: 999px; padding: 5px 13px; font-size: 13px; font-weight: 700;
+font-family: "M PLUS Rounded 1c", sans-serif; color: var(--ink);
+}
+.chip svg { width: 15px; height: 15px; color: var(--pink); flex: none;}
+
+/* ---------- step nav ---------- */
+.stepnav {
+display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 4px; justify-content: center;
+}
+.stepnav a {
+display: inline-flex; align-items: center; gap: 7px; min-height: 40px;
+padding: 6px 14px 6px 8px; border-radius: 999px; text-decoration: none;
+white-space: nowrap; flex: none;
+background: var(--card); border: 1.5px solid var(--line); color: var(--ink);
+font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 700; font-size: 14px;
+}
+.stepnav a .n {
+width: 26px; height: 26px; border-radius: 50%; flex: none;
+background: var(--pink); color: #fff; display: grid; place-items: center; font-size: 14px;
+}
+.stepnav a:active { background: var(--pink-soft);}
+
+/* ---------- sections ---------- */
+h2.section-title {
+font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 22px;
+margin: 38px 0 14px; padding-left: 14px; border-left: 6px solid var(--pink);
+line-height: 1.4; white-space: nowrap;
+}
+.card {
+background: var(--card); border: 2px solid var(--line); border-radius: var(--radius);
+box-shadow: var(--shadow); padding: 20px;
+}
+.card +.card { margin-top: 18px;}
+ol.flow { margin: 0; padding-left: 1.4em;}
+ol.flow li { padding: 3px 0;}
+ol.flow li b { font-family: "M PLUS Rounded 1c", sans-serif;}
+ol.flow li span { color: var(--ink-soft); font-size: 14.5px;}
+
+/* ---------- prompt cards ---------- */
+.step-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; margin-bottom: 12px;}
+.step-head .num {
+width: 34px; height: 34px; border-radius: 50%; flex: none;
+background: var(--pink); color: #fff; display: grid; place-items: center;
+font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 17px;
+}
+.step-head h3 {
+font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 20px; margin: 0;
+white-space: nowrap;
+}
+.tag {
+font-size: 12px; font-weight: 700; font-family: "M PLUS Rounded 1c", sans-serif;
+padding: 3px 11px; border-radius: 999px; color: #fff; background: #3d9e6b;
+white-space: nowrap;
+}
+.memo {
+background: var(--memo-bg); color: var(--memo-ink);
+border-radius: 14px; padding: 12px 15px; font-size: 14.5px; line-height: 1.8; margin-bottom: 14px;
+}
+.memo b { font-family: "M PLUS Rounded 1c", sans-serif;}
+.prompt-box {
+position: relative; background: var(--prompt-bg); color: var(--prompt-ink);
+border-radius: 16px; padding: 18px 18px 14px;
+}
+.prompt-box pre {
+margin: 0; white-space: pre-wrap; word-break: break-word; line-break: strict;
+font-family: "Noto Sans JP", system-ui, sans-serif; font-size: 15px; line-height: 1.9;
+}
+.prompt-actions { display: flex; justify-content: flex-end; margin-top: 12px;}
+.copy-btn {
+display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
+padding: 8px 20px; border: none; cursor: pointer; border-radius: 999px;
+background: var(--gold); color: #3a2404;
+font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 15px;
+}
+.copy-btn svg { width: 16px; height: 16px;}
+.copy-btn:active { transform: scale(.97);}
+.copy-btn.done { background: #3d9e6b; color: #fff;}
+.tumble { margin: 14px 2px 0; font-size: 14px; color: var(--ink-soft);}
+.tumble b { color: var(--ink);}
+
+/* ---------- lists ---------- */
+ul.plain { margin: 0; padding-left: 1.3em;}
+ul.plain li { padding: 4px 0;}
+.warn-card { background: var(--warn-bg); border-color: var(--gold);}
+
+footer { margin-top: 40px; text-align: center; color: var(--ink-soft); font-size: 13px; line-height: 1.9;}
+footer .from { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 700; color: var(--ink);}
+
+/* ---------- toast ---------- */
+.toast {
+position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+background: var(--pink-deep); color: #fff; border-radius: 999px;
+padding: 11px 22px; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 700; font-size: 15px;
+box-shadow: 0 10px 26px rgba(0,0,0,.22); transition: opacity .25s, transform .25s; z-index: 50;
+max-width: calc(100vw - 32px); text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0);}
+@media (max-width: 480px) {
+.hero { padding: 24px 16px 22px;}
+.hero h1 { font-size: clamp(22px, 6.6vw, 36px);}
+.stepnav { gap: 6px;}
+.stepnav a { font-size: 13px; padding: 5px 10px 5px 7px; gap: 6px; min-height: 38px;}
+.stepnav a .n { width: 24px; height: 24px; font-size: 13px;}
+.step-head h3 { font-size: 18px;}
+}
+@media (prefers-reduced-motion: reduce) {
+html { scroll-behavior: auto;}
+.toast { transition: none;}
+.copy-btn:active { transform: none;}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<!-- ===== ヒーロー ===== -->
+<header class="hero">
+<span class="hero-badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>公式LINE特典</span>
+<h1><span class="nb">サブスク<span class="accent">棚卸し</span>の</span><br /><span class="nb">頼み方セット</span></h1>
+<p class="sub"><span class="nb">払いっぱなしを、</span><br /><span class="nb">AIと一緒に見つけよう</span></p>
+<p class="lead">契約したまま忘れている定期支払い、ありませんか。このセットは、メールに届いた通知から<span class="nb">定期支払い</span>を全部洗い出して、<span class="nb">使ってる</span>／<span class="nb">使ってない</span>／<span class="nb">解約候補</span>に仕分ける<span class="nb">ところまでを</span>、あなたのAIに頼める形にしました。<span class="nb">頼み方は</span>そのままコピーして使えます。上から順番に使ってください。</p>
+<p class="note">使う前提は、メール（Gmailなど）を<span class="nb">読めるAI</span>です。<span class="nb">コウキ</span>は月に1回、この頼み方で自分のサブスクを<span class="nb">棚卸し</span>しています。</p>
+<div class="hero-chips">
+<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>頼み方 2つ</span>
+<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>ボタンでコピー</span>
+<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>スマホでそのまま使える</span>
+</div>
+</header>
+
+<!-- ===== ステップナビ ===== -->
+<nav class="stepnav" aria-label="ステップへの移動">
+<a href="#step1"><span class="n">1</span>洗い出す</a>
+<a href="#step2"><span class="n">2</span>仕分ける</a>
+<a href="#caution"><span class="n">!</span>注意点</a>
+</nav>
+
+<!-- ===== 何が手に入るか ===== -->
+<h2 class="section-title">何が手に入るか</h2>
+<section class="card">
+<ul class="plain">
+<li>契約中の<span class="nb">定期支払い</span>の全一覧（金額と<span class="nb">支払い周期</span>つき）</li>
+<li><span class="nb">使ってる</span>／<span class="nb">使ってない</span>／<span class="nb">解約候補</span>への<span class="nb">仕分け</span></li>
+<li>使ってない分と解約候補分の、月換算の合計金額</li>
+</ul>
+</section>
+
+<!-- ===== 順番 ===== -->
+<h2 class="section-title">順番</h2>
+<section class="card">
+<ol class="flow">
+<li><b>洗い出す</b> <span>（メールから一覧を作るだけ。何も変えない）</span></li>
+<li><b>仕分ける</b> <span>（3つに分けるだけ。解約の手続きはしない）</span></li>
+<li><b>見直す</b> <span>（月に1回、同じ頼み方でもう一度）</span></li>
+</ol>
+</section>
+
+<!-- ===== 頼み方 ===== -->
+<h2 class="section-title">そのまま使える頼み方</h2>
+
+<!-- 1. 洗い出す -->
+<section class="card" id="step1">
+<div class="step-head">
+<span class="num">1</span>
+<h3>洗い出す</h3>
+<span class="tag">一覧を作るだけ</span>
+</div>
+<div class="memo">メールの中に残っている、請求や更新の通知が材料です。まずは<span class="nb">全件を一覧にする</span><span class="nb">ところまで</span>。金額はメールに書いてあるものだけを<span class="nb">使い</span>、推測で埋めない決まりに<span class="nb">しています</span>。</div>
+<div class="prompt-box">
+<pre id="prompt1">私のメールから、定期支払いとサブスクの請求を全部洗い出して。
+
+探す観点はこのあたり：
+・定期支払い、サブスクリプション、<span class="nb">自動更新</span>
+・領収書、請求書、お支払い完了
+・更新のお知らせ、解約、支払い失敗
+
+見つけたものは、次の形で一覧にして。
+サービス名／金額／支払い周期（月額・年額）／次回の請求日（分かれば）／<span class="nb">根拠</span>になったメールの日付と件名
+
+決まり：
+・年払いは、月換算の金額も横に書いて
+・無料お試し中や、初回無料のものも<span class="nb">含めて</span>
+・金額はメールに書いてあるものだけ。推測で埋めないで、分からないものは「不明」にして
+・解約や支払いの手続きはしない。一覧を作るだけで止めて</pre>
+<div class="prompt-actions">
+<button class="copy-btn" type="button" data-copy="prompt1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>コピー</button>
+</div>
+</div>
+<p class="tumble"><b>コツ：</b>メールが何年分もある人は、最後に「直近3か月分からでいいよ」と足すと速くなります。慣れてきたら期間を広げてください。</p>
+</section>
+
+<!-- 2. 仕分ける -->
+<section class="card" id="step2">
+<div class="step-head">
+<span class="num">2</span>
+<h3>仕分ける</h3>
+<span class="tag">解約はしない</span>
+</div>
+<div class="memo">一覧ができたら、次は仕分けです。「最近使ったかどうか」は自分にしか分からないので、AIに<span class="nb">1件ずつ聞いてもらう</span>形に<span class="nb">しています</span>。迷ったものは解約候補に<span class="nb">入れず</span>、<span class="nb">保留</span>に置くのがコツです。</div>
+<div class="prompt-box">
+<pre id="prompt2">さっきの一覧を、3つに仕分けて。
+
+1. 使ってる
+2. 使ってない
+3. 解約候補
+
+私が「最近使ったかどうか」を1件ずつ答えるので、それをもとに分けて。
+迷うものは解約候補に入れず、「保留」として別に分けて。
+最後に、使ってない分と解約候補分の<span class="nb">合計金額</span>（月換算）を出して。
+解約の手続きはしない。仕分けだけで<span class="nb">止めて</span>。</pre>
+<div class="prompt-actions">
+<button class="copy-btn" type="button" data-copy="prompt2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>コピー</button>
+</div>
+</div>
+<p class="tumble"><b>迷ったときの置き方：</b>「来月も使うか」で判断がつかないものは保留に置いて、来月の棚卸しで<span class="nb">もう一度</span>見ます。急いで決めない方が、解約しすぎを防げます。</p>
+</section>
+
+<!-- ===== 注意点 ===== -->
+<h2 class="section-title">使う前の注意点</h2>
+<section class="card warn-card" id="caution">
+<ul class="plain">
+<li><b>解約するかどうかは、自分で決めて<span class="nb">ください</span>。</b>このセットは一覧と仕分けまでです。解約の手続きはAIに頼まず、公式の手続きを自分で確認して行って<span class="nb">ください</span></li>
+<li><b>金額はメールに書いてあるものが<span class="nb">もとです</span>。</b>値上げの通知が別に<span class="nb">届いている</span>こともあるので、大事なものは公式の案内で確かめてください</li>
+<li><b>メールに残らない支払いは、一覧に出てきません。</b>キャリア決済・アプリストア経由・口座引き落としは通知がメールに残らないことがあります。その分は別に確かめてください</li>
+<li><b>年払いは月換算と合わせて<span class="nb">見てください</span>。</b>年払いは1回の金額が<span class="nb">大きく</span>見えます。月換算で並べると、他のサブスクと比べやすくなります</li>
+<li><b>一覧のスクリーンショットを、そのままSNSに載せないでください。</b>契約中のサービスや金額が見えてしまいます</li>
+</ul>
+</section>
+
+<footer>
+<p class="from">コウキのAIおすそ分け便り</p>
+<p>AIやサービスの画面は変わることがあります。<br />結果は、メールに届いた通知の範囲のものです。</p>
+</footer>
+
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+var toast = document.getElementById('toast');
+var timer = null;
+function showToast(msg) {
+toast.textContent = msg;
+toast.classList.add('show');
+if (timer) clearTimeout(timer);
+timer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+}
+function fallbackCopy(text) {
+var ta = document.createElement('textarea');
+ta.value = text;
+ta.setAttribute('readonly', '');
+ta.style.position = 'fixed';
+ta.style.opacity = '0';
+document.body.appendChild(ta);
+ta.select();
+ta.setSelectionRange(0, ta.value.length);
+var ok = false;
+try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+document.body.removeChild(ta);
+return ok;
+}
+function markDone(btn) {
+if (btn.dataset.orig) return;
+btn.dataset.orig = btn.innerHTML;
+btn.classList.add('done');
+btn.innerHTML = 'コピーしました';
+setTimeout(function () {
+btn.classList.remove('done');
+btn.innerHTML = btn.dataset.orig;
+delete btn.dataset.orig;
+}, 2200);
+}
+document.querySelectorAll('[data-copy]').forEach(function (btn) {
+btn.addEventListener('click', function () {
+var target = document.getElementById(btn.getAttribute('data-copy'));
+if (!target) return;
+var text = target.textContent.replace(/^\n+|\n+$/g, '');
+function success() { markDone(btn); showToast('コピーしました。そのままAIに貼れます'); }
+function fail() { showToast('コピーできませんでした。長押しで選んでコピーしてください'); }
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(success, function () {
+if (fallbackCopy(text)) success(); else fail();
+});
+} else {
+if (fallbackCopy(text)) success(); else fail();
+}
+});
+});
+})();
+</script>
+</body>
+</html>
